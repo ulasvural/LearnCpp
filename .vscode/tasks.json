@@ -3,11 +3,11 @@
   "tasks": [
     {
       "label": "Test: acik dosyanin adimi",
-      "detail": "Açık solutionN.hpp / testsN.cpp dosyasının testlerini çalıştırır (Ctrl+Shift+B)",
+      "detail": "Açık solutionN.hpp / testsN.cpp dosyasının ünitesini ve adımını test eder (Ctrl+Shift+B)",
       "type": "shell",
-      "command": "N=$(echo '${fileBasenameNoExtension}' | tr -dc 0-9); if [ -z \"$N\" ]; then echo 'Once solution6.hpp, solution7.hpp veya solution8.hpp dosyasini acin ya da durum cubugundaki Test 6/7/8 dugmesini kullanin.'; exit 2; fi; bash calistir.sh \"$N\"",
+      "command": "bash .devcontainer/test.sh \"$(echo '${fileBasenameNoExtension}' | tr -dc 0-9)\" \"${fileDirname}\"",
       "options": {
-        "cwd": "${workspaceFolder}/unite02/kod",
+        "cwd": "${workspaceFolder}",
         "statusbar": {
           "label": "$(beaker) Test (acik dosya)",
           "tooltip": "Açık dosyanın görevini test et"
@@ -27,95 +27,98 @@
         "base": "$gcc",
         "fileLocation": [
           "relative",
-          "${workspaceFolder}/unite02/kod"
+          "${workspaceFolder}"
         ]
       }
     },
     {
       "label": "Test 6",
-      "detail": "Adım 6 testlerini derler ve çalıştırır (sonuc6.txt'ye de yazar)",
+      "detail": "Açık dosyanın ünitesinde Adım 6 testlerini çalıştırır (sonuc6.txt'ye de yazar)",
       "type": "shell",
-      "command": "bash calistir.sh 6",
+      "command": "bash .devcontainer/test.sh 6 \"${fileDirname}\"",
       "options": {
-        "cwd": "${workspaceFolder}/unite02/kod",
+        "cwd": "${workspaceFolder}",
         "statusbar": {
           "label": "$(beaker) Test 6",
-          "tooltip": "Adım 6 testlerini çalıştır"
+          "tooltip": "Açık dosyanın ünitesinde Adım 6 testlerini çalıştır"
         }
       },
       "group": "test",
       "presentation": {
         "reveal": "always",
         "panel": "dedicated",
-        "clear": true
+        "clear": true,
+        "focus": false
       },
       "problemMatcher": {
         "base": "$gcc",
         "fileLocation": [
           "relative",
-          "${workspaceFolder}/unite02/kod"
+          "${workspaceFolder}"
         ]
       }
     },
     {
       "label": "Test 7",
-      "detail": "Adım 7 testlerini derler ve çalıştırır (sonuc7.txt'ye de yazar)",
+      "detail": "Açık dosyanın ünitesinde Adım 7 testlerini çalıştırır (sonuc7.txt'ye de yazar)",
       "type": "shell",
-      "command": "bash calistir.sh 7",
+      "command": "bash .devcontainer/test.sh 7 \"${fileDirname}\"",
       "options": {
-        "cwd": "${workspaceFolder}/unite02/kod",
+        "cwd": "${workspaceFolder}",
         "statusbar": {
           "label": "$(beaker) Test 7",
-          "tooltip": "Adım 7 testlerini çalıştır"
+          "tooltip": "Açık dosyanın ünitesinde Adım 7 testlerini çalıştır"
         }
       },
       "group": "test",
       "presentation": {
         "reveal": "always",
         "panel": "dedicated",
-        "clear": true
+        "clear": true,
+        "focus": false
       },
       "problemMatcher": {
         "base": "$gcc",
         "fileLocation": [
           "relative",
-          "${workspaceFolder}/unite02/kod"
+          "${workspaceFolder}"
         ]
       }
     },
     {
       "label": "Test 8",
-      "detail": "Adım 8 testlerini derler ve çalıştırır (sonuc8.txt'ye de yazar)",
+      "detail": "Açık dosyanın ünitesinde Adım 8 testlerini çalıştırır (sonuc8.txt'ye de yazar)",
       "type": "shell",
-      "command": "bash calistir.sh 8",
+      "command": "bash .devcontainer/test.sh 8 \"${fileDirname}\"",
       "options": {
-        "cwd": "${workspaceFolder}/unite02/kod",
+        "cwd": "${workspaceFolder}",
         "statusbar": {
           "label": "$(beaker) Test 8",
-          "tooltip": "Adım 8 testlerini çalıştır"
+          "tooltip": "Açık dosyanın ünitesinde Adım 8 testlerini çalıştır"
         }
       },
       "group": "test",
       "presentation": {
         "reveal": "always",
         "panel": "dedicated",
-        "clear": true
+        "clear": true,
+        "focus": false
       },
       "problemMatcher": {
         "base": "$gcc",
         "fileLocation": [
           "relative",
-          "${workspaceFolder}/unite02/kod"
+          "${workspaceFolder}"
         ]
       }
     },
     {
-      "label": "Hata ayiklama derlemesi 6",
+      "label": "Hata ayiklama derlemesi",
       "hide": true,
       "type": "shell",
-      "command": "g++ -std=c++20 -Wall -Wextra -Wpedantic -Wno-unused-parameter -g -O0 tests6.cpp -o tests6_dbg",
+      "command": "N=$(echo '${fileBasenameNoExtension}' | tr -dc 0-9); if [ -z \"$N\" ]; then echo \"Once solutionN.hpp dosyasini acin.\"; exit 2; fi; g++ -std=c++20 -Wall -Wextra -Wpedantic -Wno-unused-parameter -g -O0 \"tests$N.cpp\" -o tests_dbg",
       "options": {
-        "cwd": "${workspaceFolder}/unite02/kod",
+        "cwd": "${fileDirname}",
         "statusbar": {
           "hide": true
         }
@@ -125,47 +128,7 @@
         "base": "$gcc",
         "fileLocation": [
           "relative",
-          "${workspaceFolder}/unite02/kod"
-        ]
-      }
-    },
-    {
-      "label": "Hata ayiklama derlemesi 7",
-      "hide": true,
-      "type": "shell",
-      "command": "g++ -std=c++20 -Wall -Wextra -Wpedantic -Wno-unused-parameter -g -O0 tests7.cpp -o tests7_dbg",
-      "options": {
-        "cwd": "${workspaceFolder}/unite02/kod",
-        "statusbar": {
-          "hide": true
-        }
-      },
-      "group": "build",
-      "problemMatcher": {
-        "base": "$gcc",
-        "fileLocation": [
-          "relative",
-          "${workspaceFolder}/unite02/kod"
-        ]
-      }
-    },
-    {
-      "label": "Hata ayiklama derlemesi 8",
-      "hide": true,
-      "type": "shell",
-      "command": "g++ -std=c++20 -Wall -Wextra -Wpedantic -Wno-unused-parameter -g -O0 tests8.cpp -o tests8_dbg",
-      "options": {
-        "cwd": "${workspaceFolder}/unite02/kod",
-        "statusbar": {
-          "hide": true
-        }
-      },
-      "group": "build",
-      "problemMatcher": {
-        "base": "$gcc",
-        "fileLocation": [
-          "relative",
-          "${workspaceFolder}/unite02/kod"
+          "${fileDirname}"
         ]
       }
     }

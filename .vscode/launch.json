@@ -2,14 +2,14 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Hata ayikla: Adim 6",
+      "name": "Hata ayikla: acik dosyanin adimi",
       "type": "cppdbg",
       "request": "launch",
-      "program": "${workspaceFolder}/unite02/kod/tests6_dbg",
+      "program": "${fileDirname}/tests_dbg",
       "args": [
         "--no-breaks=true"
       ],
-      "cwd": "${workspaceFolder}/unite02/kod",
+      "cwd": "${fileDirname}",
       "stopAtEntry": false,
       "MIMode": "gdb",
       "miDebuggerPath": "/usr/bin/gdb",
@@ -20,49 +20,7 @@
           "ignoreFailures": true
         }
       ],
-      "preLaunchTask": "Hata ayiklama derlemesi 6"
-    },
-    {
-      "name": "Hata ayikla: Adim 7",
-      "type": "cppdbg",
-      "request": "launch",
-      "program": "${workspaceFolder}/unite02/kod/tests7_dbg",
-      "args": [
-        "--no-breaks=true"
-      ],
-      "cwd": "${workspaceFolder}/unite02/kod",
-      "stopAtEntry": false,
-      "MIMode": "gdb",
-      "miDebuggerPath": "/usr/bin/gdb",
-      "setupCommands": [
-        {
-          "description": "Değişkenleri okunur göster",
-          "text": "-enable-pretty-printing",
-          "ignoreFailures": true
-        }
-      ],
-      "preLaunchTask": "Hata ayiklama derlemesi 7"
-    },
-    {
-      "name": "Hata ayikla: Adim 8",
-      "type": "cppdbg",
-      "request": "launch",
-      "program": "${workspaceFolder}/unite02/kod/tests8_dbg",
-      "args": [
-        "--no-breaks=true"
-      ],
-      "cwd": "${workspaceFolder}/unite02/kod",
-      "stopAtEntry": false,
-      "MIMode": "gdb",
-      "miDebuggerPath": "/usr/bin/gdb",
-      "setupCommands": [
-        {
-          "description": "Değişkenleri okunur göster",
-          "text": "-enable-pretty-printing",
-          "ignoreFailures": true
-        }
-      ],
-      "preLaunchTask": "Hata ayiklama derlemesi 8"
+      "preLaunchTask": "Hata ayiklama derlemesi"
     }
   ]
 }

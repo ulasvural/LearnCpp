@@ -547,8 +547,8 @@ Böylece birim testler programınıza girdi verip çıktısını satır satır k
 **Derleme ve test (N = 6, 7, 8):** Codespaces'te görevin dosyası açıkken **Ctrl+Shift+B** (Mac: Cmd+Shift+B), durum çubuğundaki **Test N** düğmesi ya da terminalde:
 
 ```bash
-calistir N                  # Codespaces terminali, her klasörden
-bash calistir.sh N          # kod/ klasöründe (Linux, macOS)
+calistir N                  # Codespaces terminali (unite02/ klasörü içindeyken bu ünite test edilir)
+bash calistir.sh N          # unite02/kod/ klasöründe
 ```
 
 Betik şu komutu çalıştırır ve çıktıyı `sonucN.txt` dosyasına da kaydeder:

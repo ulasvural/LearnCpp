@@ -15,8 +15,7 @@
   "customizations": {
     "codespaces": {
       // Codespace açıldığında bu dosyalar sekmede açılır.
-      // Etkin ünite: unite02. Yeni ünite eklenince "unite02" geçen yerler (burada ve .vscode/) güncellenir.
-      "openFiles": ["README.md", "unite02/kod/solution6.hpp"]
+      "openFiles": ["README.md"]
     },
     "vscode": {
       "extensions": [
@@ -29,11 +28,10 @@
         "C_Cpp.default.compilerPath": "/usr/bin/g++",
         "C_Cpp.default.cppStandard": "c++20",
         "C_Cpp.default.compilerArgs": ["-Wall", "-Wextra", "-Wpedantic"],
-        "C_Cpp.default.includePath": ["${workspaceFolder}/unite02/kod"],
+        "C_Cpp.default.includePath": ["${workspaceFolder}/**"],
         "editor.tabSize": 4,
         "editor.insertSpaces": true,
         "terminal.integrated.defaultProfile.linux": "bash",
-        "terminal.integrated.cwd": "${workspaceFolder}/unite02/kod",
         "workbench.startupEditor": "none",
         "markdown.preview.openMarkdownLinks": "inEditor",
         "files.exclude": {

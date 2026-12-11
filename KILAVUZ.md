@@ -21,18 +21,20 @@ Bilgisayarınıza derleyici veya program **kurmazsınız**. Yalnızca bir taray�
 LearnCpp/
 ├── README.md               ← depoyu açınca görünen kısa rehber
 ├── KILAVUZ.md              ← bu dosya
-└── unite02/
-    ├── unit_02.md          ← LLM'e yükleyeceğiniz ünite dosyası
-    └── kod/
-        ├── doctest.h       ← test kütüphanesi (dokunmayın)
-        ├── solution6.hpp   ← Adım 6 kodunuzu buraya yazın
-        ├── solution7.hpp   ← Adım 7
-        ├── solution8.hpp   ← Adım 8 (isteğe bağlı)
-        ├── tests6.cpp … tests8.cpp   ← testler (dokunmayın)
-        └── calistir.sh     ← derle + test et
+├── unite01/ … unite10/     ← her ünite kendi klasöründe
+│   (örnek: unite02/)
+│   ├── unit_02.md          ← LLM'e yükleyeceğiniz ünite dosyası
+│   └── kod/
+│       ├── doctest.h       ← test kütüphanesi (dokunmayın)
+│       ├── solution6.hpp   ← Adım 6 kodunuzu buraya yazın
+│       ├── solution7.hpp   ← Adım 7
+│       ├── solution8.hpp   ← Adım 8 (isteğe bağlı)
+│       ├── tests6.cpp … tests8.cpp   ← testler (dokunmayın)
+│       └── calistir.sh     ← derle + test et
+└── .devcontainer/, .vscode/ ← Codespaces ortam ayarları (dokunmayın)
 ```
 
-`unit_02.md` dosyasında cevap anahtarları ve örnek çözümler de bulunur. Bunlar "LLM için" başlıklı katlanmış bölümlerdedir ve LLM onları ancak siz cevap verdikten sonra kullanır. Siz de açıp bakabilirsiniz, ama bakmadan çalışmak öğrenmenin kendisidir.
+Ünite dosyalarında cevap anahtarları ve örnek çözümler de bulunur. Bunlar "LLM için" başlıklı katlanmış bölümlerdedir ve LLM onları ancak siz cevap verdikten sonra kullanır. Siz de açıp bakabilirsiniz, ama bakmadan çalışmak öğrenmenin kendisidir.
 
 ---
 
@@ -55,12 +57,12 @@ Dosya yüklemeyi destekleyen herhangi bir sohbet aracı uygundur: ChatGPT, Claud
 
 Codespaces, tarayıcıda açılan hazır bir VS Code'dur. Derleyici (g++ 13), hata ayıklayıcı (gdb), C++ eklentisi ve test kütüphanesi kurulu gelir.
 
-### 3.1 Depoyu kendinize kopyalayın (her ünitede bir kez)
+### 3.1 Depoyu kendinize kopyalayın (yalnızca bir kez)
 1. GitHub'a giriş yapın ve öğretmeninizin verdiği depo bağlantısını açın (https://github.com/ulasvural/LearnCpp).
 2. Sağ üstteki yeşil **Use this template → Create a new repository** düğmesine basın.
-3. **Owner** olarak kendinizi seçin, depoya ünite numarasını içeren bir ad verin (ör. `LearnCpp-unite02`), **Private** işaretleyin ve **Create repository** deyin.
+3. **Owner** olarak kendinizi seçin, depo adını olduğu gibi bırakın, **Private** işaretleyin ve **Create repository** deyin.
 
-> Neden kopya? Kodunuz kendi deponuzda saklanır; codespace silinse bile kaybolmaz. Yeni bir ünite yayımlandığında yeni bir kopya oluşturursunuz; o kopyada en son ünite etkin ünitedir (Test düğmeleri onu çalıştırır).
+> Neden kopya? Kodunuz kendi deponuzda saklanır; codespace silinse bile kaybolmaz. Kopyada tüm üniteler vardır; bütün ders boyunca aynı depoyu ve aynı codespace'i kullanırsınız.
 
 ### 3.2 Codespace'i açın
 1. Kendi deponuzda yeşil **Code** düğmesi → **Codespaces** sekmesi → **Create codespace on main**.
@@ -71,7 +73,7 @@ Codespaces, tarayıcıda açılan hazır bir VS Code'dur. Derleyici (g++ 13), ha
 
 | Yer | Ne var? |
 |---|---|
-| Sol kenar, en üst simge (Explorer) | Dosyalar: `unite02/kod/solution6.hpp` vb. |
+| Sol kenar, en üst simge (Explorer) | Dosyalar: `unite03/kod/solution6.hpp` gibi, her ünite kendi klasöründe |
 | Alt panel | Terminal ve test çıktıları |
 | En alttaki durum çubuğu | **Test (acik dosya)**, **Test 6**, **Test 7**, **Test 8** düğmeleri |
 | Sol kenar, dal simgesi (Source Control) | Çalışmanızı deponuza kaydetme (Bölüm 7.6) |
@@ -85,15 +87,14 @@ GitHub ücretsiz hesaplara her ay belirli bir Codespaces süresi verir (2 çekir
 |---|---|
 | İşiniz bitince sekmeyi kapatın | Codespace 30 dakika işlem olmazsa kendiliğinden durur |
 | Hemen durdurmak için https://github.com/codespaces → **…** → **Stop codespace** | Durmuş codespace süre harcamaz |
-| Biten ünitenin codespace'ini aynı sayfadan **Delete** ile silin | Depolama kotası da korunur; kodunuz deponuzda kalır |
-| Her ünite için tek codespace kullanın | Birden çok codespace kotayı hızla tüketir |
+| Tek bir codespace kullanın, her seferinde yenisini açmayın | Birden çok codespace kotayı hızla tüketir |
 
 ---
 
 ## 4. Başlarken
 
-1. Ünite deposunu kopyalayıp codespace'i açın (Bölüm 3.1 ve 3.2).
-2. `unite02/unit_02.md` dosyasını bilgisayarınıza indirin: deponuzun GitHub sayfasında dosyaya tıklayın, sağ üstteki **Download raw file** simgesine basın.
+1. İlk ünitede depoyu kopyalayıp codespace'i açın (Bölüm 3.1 ve 3.2). Sonraki ünitelerde aynı codespace'e dönmeniz yeterlidir.
+2. Ünite dosyasını (ör. `unite02/unit_02.md`) bilgisayarınıza indirin: deponuzun GitHub sayfasında dosyaya tıklayın, sağ üstteki **Download raw file** simgesine basın.
 3. LLM aracınızda **yeni bir sohbet** açın, `unit_02.md` dosyasını yükleyin ve şunu yazın:
 
 ```text
@@ -171,7 +172,7 @@ LLM:  Yanlış. İki tam sayı bölündüğünde sonuç da tam sayıdır. Tur so
 ## 7. Kod görevleri
 
 ### 7.1 Kodu yazın
-Codespace'te `unite02/kod/solution6.hpp` dosyasını açın. Kodunuzu **yalnızca** fonksiyonun içine, `main` içine yazar gibi yazın. Tek fark: `std::cin` yerine `in`, `std::cout` yerine `out`. Fonksiyon adını ve parametreleri değiştirmeyin.
+Codespace'te çalıştığınız ünitenin dosyasını açın (ör. `unite02/kod/solution6.hpp`). Kodunuzu **yalnızca** fonksiyonun içine, `main` içine yazar gibi yazın. Tek fark: `std::cin` yerine `in`, `std::cout` yerine `out`. Fonksiyon adını ve parametreleri değiştirmeyin.
 
 ### 7.2 Derleyin ve test edin
 
@@ -179,15 +180,17 @@ Codespace'te `unite02/kod/solution6.hpp` dosyasını açın. Kodunuzu **yalnızc
 |---|---|
 | Kısayol (en kolayı) | `solution6.hpp` açıkken **Ctrl+Shift+B** (Mac: **Cmd+Shift+B**) |
 | Durum çubuğu | En alttaki **Test 6**, **Test 7** veya **Test 8** düğmesi |
-| Terminal | `calistir 6` (her klasörden çalışır; bir ünite klasöründeyseniz o üniteyi, değilseniz en son üniteyi test eder) |
+| Terminal | Önce `cd unite02/kod` (kendi ünite numaranızla), sonra `calistir 6` |
 
-Sonuç alttaki panelde görünür ve `unite02/kod/sonuc6.txt` dosyasına da kaydedilir. Derleme hataları ayrıca **Problems** sekmesinde listelenir; birine tıklayınca ilgili satıra gidersiniz. Codespaces'te **istediğiniz kadar** deneyebilirsiniz.
+Üç yol da **açık dosyanın (terminalde: bulunduğunuz klasörün) ünitesini** test eder. Çıktının ilk satırında `(Unite: 02 ...)` gibi hangi ünitenin test edildiği yazar; yanlış üniteyi görürseniz doğru ünitenin `solutionN.hpp` dosyasını açıp tekrar deneyin.
+
+Sonuç alttaki panelde görünür ve `uniteNN/kod/sonuc6.txt` dosyasına da kaydedilir. Derleme hataları ayrıca **Problems** sekmesinde listelenir; birine tıklayınca ilgili satıra gidersiniz. Codespaces'te **istediğiniz kadar** deneyebilirsiniz.
 
 > Boş iskelet de derlenir (kullanılmayan parametre uyarısı kapalıdır); testler kodu yazana kadar kalır. Birden çok fonksiyonlu görevlerde fonksiyonları tek tek yazıp deneyebilirsiniz.
 
 Her görevde iki grup test vardır: **Temel** (problemdeki örnekler) ve **Sınır durumları** (negatif sayılar, sınır değerler). Kodunuzu yalnızca örnekleri geçecek şekilde değil, problemin tamamını çözecek şekilde yazın.
 
-**Satır satır izlemek (isteğe bağlı):** Satır numarasının soluna tıklayıp kırmızı bir kesme noktası koyun. **Run and Debug** paneline geçin (Ctrl+Shift+D), listeden "Hata ayikla: Adim 6" seçip yeşil oynat düğmesine basın. Program o satırda durur; soldaki **Variables** bölümünde değişkenlerin değerlerini görürsünüz. F10 bir sonraki satıra geçer.
+**Satır satır izlemek (isteğe bağlı):** Satır numarasının soluna tıklayıp kırmızı bir kesme noktası koyun. **Run and Debug** paneline geçin (Ctrl+Shift+D), görevin `solutionN.hpp` dosyası açıkken listeden "Hata ayikla: acik dosyanin adimi" seçip yeşil oynat düğmesine basın. Program o satırda durur; soldaki **Variables** bölümünde değişkenlerin değerlerini görürsünüz. F10 bir sonraki satıra geçer.
 
 ### 7.3 Test çıktısını okuyun
 
@@ -279,7 +282,7 @@ Devam. İlerleme kaydım:
 
 ## 9. Ünite sonunda
 
-LLM Adım 9'da bir **Gelişim Raporu** hazırlar. Bunu `gelisim_unite02.txt` olarak kaydedin. Sonraki üniteye başlarken ünite dosyasıyla birlikte bu raporu da yapıştırın:
+LLM Adım 9'da bir **Gelişim Raporu** hazırlar. Bunu `gelisim_uniteNN.txt` (ör. `gelisim_unite02.txt`) olarak kaydedin. Sonraki üniteye başlarken ünite dosyasıyla birlikte bu raporu da yapıştırın:
 
 ```text
 Başla. Önceki ünitedeki gelişim raporum:
@@ -309,7 +312,7 @@ LLM aralıklı tekrar sorularını raporunuzdaki zayıf konulardan seçer.
 |---|---|---|
 | Codespace açılmıyor, "usage limit" uyarısı | Aylık ücretsiz süre bitti | Kullanılmayan codespace'leri https://github.com/codespaces sayfasından silin; süre ayın başında yenilenir |
 | Durum çubuğunda **Test** düğmeleri yok | Eklenti henüz yüklenmedi | Bir dakika bekleyin veya Ctrl+Shift+B / `calistir 6` kullanın |
-| `calistir: command not found` | Kurulum betiği çalışmadı | Terminalde `cd unite02/kod` sonra `bash calistir.sh 6`; kalıcı çözüm için Ctrl+Shift+P → "Codespaces: Rebuild Container" |
+| `calistir: command not found` | Kurulum betiği çalışmadı | Terminalde `cd uniteNN/kod` sonra `bash calistir.sh 6`; kalıcı çözüm için Ctrl+Shift+P → "Codespaces: Rebuild Container" |
 | Ctrl+Shift+B "Once solution6.hpp ... acin" diyor | Açık dosya bir görev dosyası değil | `solutionN.hpp` sekmesine tıklayıp yeniden deneyin |
 | Kodum kayboldu | Deponuza göndermeden codespace silindi | Bölüm 7.6'daki Commit + Sync adımını her görevden sonra yapın |
 | Çıktı doğru görünüyor ama test başarısız | Fazla/eksik boşluk veya satır sonu | `==`'nin iki tarafını karakter karakter karşılaştırın |
