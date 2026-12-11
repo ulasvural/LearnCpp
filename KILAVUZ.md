@@ -58,14 +58,19 @@ Dosya yüklemeyi destekleyen herhangi bir sohbet aracı uygundur: ChatGPT, Claud
 Codespaces, tarayıcıda açılan hazır bir VS Code'dur. Derleyici (g++ 13), hata ayıklayıcı (gdb), C++ eklentisi ve test kütüphanesi kurulu gelir.
 
 ### 3.1 Depoyu kendinize kopyalayın (yalnızca bir kez)
+
+> **Görselli anlatım:** Bu bölümdeki adımların ekran şemaları [KURULUM.md](KURULUM.md) dosyasındadır.
+
+> [!WARNING]
+> **"Open in a codespace" seçeneğini kullanmayın.** Bu seçenek size ait bir depo oluşturmaz: kodunuz hiçbir yere kaydedilmez, codespace silinince kaybolur ve yeni ünite güncellemelerini alamazsınız.
 1. GitHub'a giriş yapın ve öğretmeninizin verdiği depo bağlantısını açın (https://github.com/ulasvural/LearnCpp).
-2. Sağ üstteki yeşil **Use this template → Create a new repository** düğmesine basın.
+2. Sağ üstteki yeşil **Use this template** düğmesine basın ve menüden **Create a new repository** seçin (**Open in a codespace** değil).
 3. **Owner** olarak kendinizi seçin, depo adını olduğu gibi bırakın, **Private** işaretleyin ve **Create repository** deyin.
 
 > Neden kopya? Kodunuz kendi deponuzda saklanır; codespace silinse bile kaybolmaz. Kopyada tüm üniteler vardır; bütün ders boyunca aynı depoyu ve aynı codespace'i kullanırsınız.
 
 ### 3.2 Codespace'i açın
-1. Kendi deponuzda yeşil **Code** düğmesi → **Codespaces** sekmesi → **Create codespace on main**.
+1. Adres çubuğunda kendi kullanıcı adınızı gördüğünüzden emin olun (`github.com/KULLANICI-ADINIZ/LearnCpp`). Kendi deponuzda yeşil **Code** düğmesi → **Codespaces** sekmesi → **Create codespace on main**.
 2. İlk açılış bir iki dakika sürer. Alttaki terminalde `Hazir: g++ ...` yazısını görünce ortam hazırdır.
 3. Sonraki seferlerde aynı menüden mevcut codespace'inize tıklayarak kaldığınız yerden devam edersiniz (yeni codespace açmayın).
 
@@ -312,6 +317,7 @@ LLM aralıklı tekrar sorularını raporunuzdaki zayıf konulardan seçer.
 |---|---|---|
 | Codespace açılmıyor, "usage limit" uyarısı | Aylık ücretsiz süre bitti | Kullanılmayan codespace'leri https://github.com/codespaces sayfasından silin; süre ayın başında yenilenir |
 | Durum çubuğunda **Test** düğmeleri yok | Eklenti henüz yüklenmedi | Bir dakika bekleyin veya Ctrl+Shift+B / `calistir 6` kullanın |
+| Sync düğmesi yok, `git pull` hata veriyor | Codespace "Open in a codespace" ile açılmış, depoya bağlı değil | Kodunuzu kopyalayın, codespace'i github.com/codespaces'ten silin, Bölüm 3.1–3.2'yi uygulayın |
 | `calistir: command not found` | Kurulum betiği çalışmadı | Terminalde `cd uniteNN/kod` sonra `bash calistir.sh 6`; kalıcı çözüm için Ctrl+Shift+P → "Codespaces: Rebuild Container" |
 | Ctrl+Shift+B "Once solution6.hpp ... acin" diyor | Açık dosya bir görev dosyası değil | `solutionN.hpp` sekmesine tıklayıp yeniden deneyin |
 | Kodum kayboldu | Deponuza göndermeden codespace silindi | Bölüm 7.6'daki Commit + Sync adımını her görevden sonra yapın |

@@ -23,14 +23,17 @@ Her ünite kendi klasöründedir: `uniteNN/unit_NN.md` LLM'e yükleyeceğiniz ü
 
 ## Başlarken (bir kez)
 
-1. Bu sayfada sağ üstteki yeşil **Use this template → Create a new repository** düğmesine basın. Sahibi olarak kendinizi seçin, **Private** işaretleyin, **Create repository** deyin. Artık tüm üniteleri içeren, size ait bir kopya var; bütün üniteler boyunca bu kopyayı kullanırsınız.
-2. Kendi deponuzda yeşil **Code** düğmesi → **Codespaces** sekmesi → **Create codespace on main**.
+> [!IMPORTANT]
+> **Görselli kurulum adımları: [KURULUM.md](KURULUM.md)**. Kurulumu ilk kez yapıyorsanız önce onu açın.
+
+> [!WARNING]
+> **"Open in a codespace" seçeneğini kullanmayın.** Depo oluşturmaz, kodunuz kaydedilmez ve güncellemeleri alamazsınız. Her zaman **Use this template → Create a new repository** yolunu izleyin, sonra codespace'i kendi deponuzda açın.
+
+1. Bu sayfada sağ üstteki yeşil **Use this template → Create a new repository** düğmesine basın. Sahibi olarak kendinizi seçin, **Private** işaretleyin, **Create repository** deyin. Artık tüm üniteleri içeren, size ait bir kopya var; bütün üniteler boyunca bu kopyayı kullanırsınız. (Aynı menüdeki **Open in a codespace** seçeneğini seçmeyin.)
+2. Adres çubuğunda kendi kullanıcı adınızı gördüğünüzden emin olun. Kendi deponuzda yeşil **Code** düğmesi → **Codespaces** sekmesi → **Create codespace on main**.
 3. Bir iki dakika içinde tarayıcıda VS Code açılır. Alttaki terminalde `Hazir: g++ ...` yazısını görünce ortam hazırdır.
 
 > Ünite dosyasını LLM'e yüklemek için tablodaki `unit_NN.md` bağlantısına tıklayın → sağ üstte **Download raw file**.
-
-Kaydetmeden yalnızca ortamı denemek isterseniz: [![GitHub Codespaces'te aç](https://github.com/codespaces/badge.svg)](https://codespaces.new/ulasvural/LearnCpp?quickstart=1)
-(Bu düğme öğretmenin deposunu açar; çalışmanızı kaydetmek için yukarıdaki gibi kendi kopyanızı kullanın.)
 
 ## Kod görevi nasıl yapılır?
 
