@@ -1,0 +1,51 @@
+{
+  // C++ ünite çalışma ortamı (GitHub Codespaces)
+  // İmaj: g++ 13, gdb, cmake, git hazır gelir (Ubuntu 24.04).
+  "name": "LearnCpp (C++ üniteleri)",
+  "image": "mcr.microsoft.com/devcontainers/cpp:1-ubuntu-24.04",
+
+  // En küçük (2 çekirdekli) makine yeterlidir; ücretsiz kotayı en az tüketen budur.
+  "hostRequirements": { "cpus": 2 },
+
+  "remoteEnv": { "LANG": "C.UTF-8" },
+
+  // `calistir N` komutunu kurar ve derleyiciyi bir kez dener.
+  "postCreateCommand": "bash .devcontainer/kurulum.sh",
+
+  "customizations": {
+    "codespaces": {
+      // Codespace açıldığında bu dosyalar sekmede açılır.
+      // Etkin ünite: unite02. Yeni ünite eklenince "unite02" geçen yerler (burada ve .vscode/) güncellenir.
+      "openFiles": ["README.md", "unite02/kod/solution6.hpp"]
+    },
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "actboy168.tasks"
+      ],
+      "settings": {
+        "files.autoSave": "afterDelay",
+        "files.autoSaveDelay": 800,
+        "C_Cpp.default.compilerPath": "/usr/bin/g++",
+        "C_Cpp.default.cppStandard": "c++20",
+        "C_Cpp.default.compilerArgs": ["-Wall", "-Wextra", "-Wpedantic"],
+        "C_Cpp.default.includePath": ["${workspaceFolder}/unite02/kod"],
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.cwd": "${workspaceFolder}/unite02/kod",
+        "workbench.startupEditor": "none",
+        "markdown.preview.openMarkdownLinks": "inEditor",
+        "files.exclude": {
+          "**/kod/tests6": true,
+          "**/kod/tests7": true,
+          "**/kod/tests8": true,
+          "**/kod/tests*_dbg": true
+        },
+        // Kodu öğrencinin kendisinin yazması için editör içi yapay zekâ önerileri kapalı.
+        "chat.disableAIFeatures": true,
+        "github.copilot.enable": { "*": false }
+      }
+    }
+  }
+}

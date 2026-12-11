@@ -1,0 +1,173 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Test: acik dosyanin adimi",
+      "detail": "Açık solutionN.hpp / testsN.cpp dosyasının testlerini çalıştırır (Ctrl+Shift+B)",
+      "type": "shell",
+      "command": "N=$(echo '${fileBasenameNoExtension}' | tr -dc 0-9); if [ -z \"$N\" ]; then echo 'Once solution6.hpp, solution7.hpp veya solution8.hpp dosyasini acin ya da durum cubugundaki Test 6/7/8 dugmesini kullanin.'; exit 2; fi; bash calistir.sh \"$N\"",
+      "options": {
+        "cwd": "${workspaceFolder}/unite02/kod",
+        "statusbar": {
+          "label": "$(beaker) Test (acik dosya)",
+          "tooltip": "Açık dosyanın görevini test et"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true,
+        "focus": false
+      },
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}/unite02/kod"
+        ]
+      }
+    },
+    {
+      "label": "Test 6",
+      "detail": "Adım 6 testlerini derler ve çalıştırır (sonuc6.txt'ye de yazar)",
+      "type": "shell",
+      "command": "bash calistir.sh 6",
+      "options": {
+        "cwd": "${workspaceFolder}/unite02/kod",
+        "statusbar": {
+          "label": "$(beaker) Test 6",
+          "tooltip": "Adım 6 testlerini çalıştır"
+        }
+      },
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}/unite02/kod"
+        ]
+      }
+    },
+    {
+      "label": "Test 7",
+      "detail": "Adım 7 testlerini derler ve çalıştırır (sonuc7.txt'ye de yazar)",
+      "type": "shell",
+      "command": "bash calistir.sh 7",
+      "options": {
+        "cwd": "${workspaceFolder}/unite02/kod",
+        "statusbar": {
+          "label": "$(beaker) Test 7",
+          "tooltip": "Adım 7 testlerini çalıştır"
+        }
+      },
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}/unite02/kod"
+        ]
+      }
+    },
+    {
+      "label": "Test 8",
+      "detail": "Adım 8 testlerini derler ve çalıştırır (sonuc8.txt'ye de yazar)",
+      "type": "shell",
+      "command": "bash calistir.sh 8",
+      "options": {
+        "cwd": "${workspaceFolder}/unite02/kod",
+        "statusbar": {
+          "label": "$(beaker) Test 8",
+          "tooltip": "Adım 8 testlerini çalıştır"
+        }
+      },
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}/unite02/kod"
+        ]
+      }
+    },
+    {
+      "label": "Hata ayiklama derlemesi 6",
+      "hide": true,
+      "type": "shell",
+      "command": "g++ -std=c++20 -Wall -Wextra -Wpedantic -Wno-unused-parameter -g -O0 tests6.cpp -o tests6_dbg",
+      "options": {
+        "cwd": "${workspaceFolder}/unite02/kod",
+        "statusbar": {
+          "hide": true
+        }
+      },
+      "group": "build",
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}/unite02/kod"
+        ]
+      }
+    },
+    {
+      "label": "Hata ayiklama derlemesi 7",
+      "hide": true,
+      "type": "shell",
+      "command": "g++ -std=c++20 -Wall -Wextra -Wpedantic -Wno-unused-parameter -g -O0 tests7.cpp -o tests7_dbg",
+      "options": {
+        "cwd": "${workspaceFolder}/unite02/kod",
+        "statusbar": {
+          "hide": true
+        }
+      },
+      "group": "build",
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}/unite02/kod"
+        ]
+      }
+    },
+    {
+      "label": "Hata ayiklama derlemesi 8",
+      "hide": true,
+      "type": "shell",
+      "command": "g++ -std=c++20 -Wall -Wextra -Wpedantic -Wno-unused-parameter -g -O0 tests8.cpp -o tests8_dbg",
+      "options": {
+        "cwd": "${workspaceFolder}/unite02/kod",
+        "statusbar": {
+          "hide": true
+        }
+      },
+      "group": "build",
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}/unite02/kod"
+        ]
+      }
+    }
+  ]
+}

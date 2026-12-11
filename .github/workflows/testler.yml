@@ -1,0 +1,45 @@
+# Her push'ta kod görevlerinin testlerini GitHub sunucusunda da çalıştırır.
+# Sonuç: depo sayfasında commit'in yanında yeşil tik / kırmızı çarpı ve
+# Actions sekmesinde her adımın test çıktısı (özet sayfasında).
+# Henüz başlanmamış (iskeletle aynı) görevler atlanır, kırmızı görünmez.
+# Tüm üniteler (uniteNN/kod) taranır; iskeletler .github/iskelet/uniteNN/ altındadır.
+name: Testler
+
+on:
+  push:
+    paths: ["unite*/kod/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    name: Kod gorevleri
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Derle ve test et
+        run: |
+          HATA=0
+          for KOD in unite[0-9][0-9]/kod; do
+            U=$(dirname "$KOD")
+            for SOL in "$KOD"/solution[0-9].hpp; do
+              N=$(basename "$SOL" .hpp | tr -dc 0-9)
+              if cmp -s "$SOL" ".github/iskelet/$U/solution$N.hpp"; then
+                echo "- $U / Adim $N: henuz baslanmamis (iskelet degismemis), atlandi." >> "$GITHUB_STEP_SUMMARY"
+                continue
+              fi
+              ( cd "$KOD" && bash calistir.sh "$N" ) || true
+              {
+                echo "### $U / Adim $N"
+                echo '```text'
+                cat "$KOD/sonuc$N.txt"
+                echo '```'
+              } >> "$GITHUB_STEP_SUMMARY"
+              grep -q "Status: SUCCESS" "$KOD/sonuc$N.txt" || HATA=1
+            done
+          done
+          exit $HATA

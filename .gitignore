@@ -1,0 +1,8 @@
+# Derleme ürünleri
+unite*/kod/tests6
+unite*/kod/tests7
+unite*/kod/tests8
+unite*/kod/tests*_dbg
+unite*/kod/*.o
+# Test çıktıları (LLM'e yapıştırılır, depoya gerekmez)
+unite*/kod/sonuc*.txt
